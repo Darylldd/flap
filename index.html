@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+  <title>Flappy Bird Clone</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#70c5ce" />
+</head>
+<body>
+  <h1 class="animate__animated animate__flipInY">🐦 Palape Berd</h1>
+
+  <!-- Main Menu -->
+  <div id="mainMenu" role="menu">
+    <h2>Flappy Bird</h2>
+    <button id="playBtn">Play</button>
+    <button id="customizeBtn">Customize Bird</button>
+    <button id="quitBtn">Quit</button>
+  </div>
+<!-- Customize Bird Modal -->
+<div id="customizeModal" class="hidden">
+  <div class="modal-content">
+    <h3>Customize Your Bird</h3>
+    <p>Select an image for your bird. Transparent PNGs work best!</p>
+    <input type="file" id="birdFile" accept="image/*">
+    <div class="preview-box">
+      <p>Preview:</p>
+      <canvas id="birdPreview" width="50" height="35"></canvas>
+    </div>
+    <div class="modal-buttons">
+      <button id="applyBird">Apply</button>
+      <button id="resetBird">Reset</button>
+      <button id="closeCustomize">Close</button>
+    </div>
+  </div>
+</div>
+
+  <canvas id="gameCanvas" width="400" height="600" aria-label="Flappy Bird game"></canvas>
+
+  <div id="gameOver" class="hidden" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+    <h2 id="gameOverTitle">Game Over</h2>
+    <p>Your Score: <span id="finalScore">0</span></p>
+    <button id="restartBtn" aria-label="Restart Game">Restart</button>
+  </div>
+
+  <p class="hint">Click or tap the game area to flap. Install from browser menu for offline play!</p>
+
+  <script src="script.js" defer></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log('Service Worker Registered'))
+        .catch(console.error);
+    }
+  </script>
+</body>
+</html>

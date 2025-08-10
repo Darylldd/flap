@@ -1,0 +1,263 @@
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #2c3e50, #4ca1af);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  user-select: none;
+  color: #fff;
+}
+
+h1 {
+  margin: 20px 0 0;
+  font-weight: bold;
+  font-size: 2.2em;
+  letter-spacing: 1px;
+  text-shadow: 0 3px 6px rgba(0,0,0,0.4);
+}
+
+canvas {
+  background: #4ec0ca;
+  display: block;
+  margin: 20px auto;
+  border: 3px solid #333;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  transition: transform 0.15s ease;
+}
+
+canvas:hover {
+  transform: scale(1.02);
+}
+
+#gameOver {
+  background: rgba(0,0,0,0.85);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.7);
+  z-index: 10;
+  animation: popIn 0.25s ease forwards;
+}
+
+.hidden {
+  display: none;
+}
+
+button {
+  font-size: 18px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #28a745, #3ed657);
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+}
+
+button:hover,
+button:focus {
+  background: linear-gradient(90deg, #218838, #2eb84a);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+  outline: none;
+}
+
+.hint {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #f5f5f5;
+  opacity: 0.85;
+}
+
+#mainMenu {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(145deg, rgba(0, 123, 167, 0.95), rgba(0, 90, 130, 0.95));
+  padding: 30px 40px;
+  border-radius: 20px;
+  text-align: center;
+  z-index: 10;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  animation: fadeInUp 0.5s ease;
+}
+
+#mainMenu h2 {
+  color: #fff;
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  text-shadow: 0 3px 6px rgba(0,0,0,0.3);
+}
+
+#mainMenu button {
+  display: block;
+  width: 180px;
+  margin: 12px auto;
+  padding: 12px;
+  font-size: 17px;
+}
+
+#customizeModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+#customizeModal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: linear-gradient(160deg, #004d66, #006680);
+  padding: 25px;
+  border-radius: 16px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(0,0,0,0.6);
+  animation: popIn 0.3s ease forwards;
+}
+
+.preview-box {
+  margin-top: 10px;
+  background: #003344;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.modal-buttons {
+  margin-top: 15px;
+}
+
+.modal-buttons button {
+  margin: 5px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes popIn {
+  from {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+/* Base styles remain as you wrote */
+
+/* Responsive improvements */
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    margin: 15px 0;
+  }
+
+  /* Responsive canvas */
+  canvas {
+    width: 100%;
+    max-width: 360px; /* max width for phones */
+    height: auto;
+    border-width: 2px;
+    border-radius: 10px;
+    margin: 20px auto;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  canvas:hover {
+    transform: scale(1.04);
+  }
+
+  button {
+    width: 100%;
+    max-width: 320px;
+    padding: 14px 0;
+    font-size: 16px;
+    border-radius: 12px;
+    margin: 12px auto;
+    display: block;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+  }
+
+  button:hover,
+  button:focus {
+    background: linear-gradient(90deg, #218838, #2eb84a);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 7px 15px rgba(0,0,0,0.4);
+    outline: none;
+  }
+
+  #gameOver, 
+  #mainMenu,
+  #customizeModal .modal-content {
+    width: 95vw;
+    max-width: 400px;
+    padding: 25px 20px;
+    border-radius: 14px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    max-height: 90vh;
+  }
+
+  #mainMenu {
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px 25px;
+  }
+
+  #mainMenu button {
+    width: 100%;
+    max-width: none;
+    margin: 12px 0;
+  }
+
+  .modal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-buttons button {
+    width: 100%;
+    max-width: none;
+  }
+
+  .hint {
+    font-size: 13px;
+    margin-bottom: 15px;
+    opacity: 0.8;
+  }
+}
